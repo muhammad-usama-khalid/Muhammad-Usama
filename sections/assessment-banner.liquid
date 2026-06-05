@@ -1,0 +1,148 @@
+{% comment %}
+  Assessment Banner Section
+  Custom-built for Ecomexperts hiring test — not based on Dawn sections.
+  All text fields are editable via the theme customizer.
+{% endcomment %}
+
+{{ 'section-assessment-banner.css' | asset_url | stylesheet_tag }}
+
+<section class="assessment-banner" id="AssessmentBanner-{{ section.id }}">
+  {%- comment -%} Top navigation bar {%- endcomment -%}
+  <div class="assessment-banner__top-bar">
+    <button type="button" class="assessment-banner__menu" aria-label="Menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <p class="assessment-banner__logo">{{ section.settings.logo_text | escape }}</p>
+    <p class="assessment-banner__tagline">{{ section.settings.header_tagline | escape }}</p>
+    <div class="assessment-banner__top-actions">
+      {%- if section.settings.choose_gift_link != blank -%}
+        <a href="{{ section.settings.choose_gift_link }}" class="assessment-btn assessment-btn--yellow">
+          {{ section.settings.choose_gift_label | escape }}
+          <span class="assessment-btn__arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      {%- else -%}
+        <span class="assessment-btn assessment-btn--yellow">
+          {{ section.settings.choose_gift_label | escape }}
+          <span class="assessment-btn__arrow" aria-hidden="true">&rarr;</span>
+        </span>
+      {%- endif -%}
+    </div>
+  </div>
+
+  {%- comment -%} Hero area with optional background illustration {%- endcomment -%}
+  <div
+    class="assessment-banner__hero"
+    {% if section.settings.hero_image != blank %}
+      style="background-image: url('{{ section.settings.hero_image | image_url: width: 2000 }}');"
+    {% endif %}
+  >
+    <div class="assessment-banner__hero-inner">
+      <div class="assessment-banner__content">
+        <h1 class="assessment-banner__heading">{{ section.settings.heading | escape }}</h1>
+        <p class="assessment-banner__description">{{ section.settings.description | escape }}</p>
+        {%- if section.settings.shop_now_link != blank -%}
+          <a href="{{ section.settings.shop_now_link }}" class="assessment-btn assessment-btn--black">
+            {{ section.settings.shop_now_label | escape }}
+            <span class="assessment-btn__arrow" aria-hidden="true">&rarr;</span>
+          </a>
+        {%- else -%}
+          <span class="assessment-btn assessment-btn--black">
+            {{ section.settings.shop_now_label | escape }}
+            <span class="assessment-btn__arrow" aria-hidden="true">&rarr;</span>
+          </span>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  {%- comment -%} Footer tagline strip {%- endcomment -%}
+  <div class="assessment-banner__footer-strip">
+    <p class="assessment-banner__footer-text">{{ section.settings.footer_tagline | escape }}</p>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Assessment Banner",
+  "tag": "section",
+  "class": "section-assessment-banner",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Top bar"
+    },
+    {
+      "type": "text",
+      "id": "logo_text",
+      "label": "Logo text",
+      "default": "TISSO VISON"
+    },
+    {
+      "type": "text",
+      "id": "header_tagline",
+      "label": "Header tagline",
+      "default": "Find the ideal gift for your loved ones."
+    },
+    {
+      "type": "text",
+      "id": "choose_gift_label",
+      "label": "Choose gift button label",
+      "default": "CHOOSE GIFT"
+    },
+    {
+      "type": "url",
+      "id": "choose_gift_link",
+      "label": "Choose gift button link"
+    },
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero background illustration"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "The Gift Guide"
+    },
+    {
+      "type": "textarea",
+      "id": "description",
+      "label": "Description",
+      "default": "Discover Joy: Your Ultimate Holiday Gift Destination. Explore our curated selection and find the perfect gifts to delight your loved ones this holiday season."
+    },
+    {
+      "type": "text",
+      "id": "shop_now_label",
+      "label": "Shop now button label",
+      "default": "SHOP NOW"
+    },
+    {
+      "type": "url",
+      "id": "shop_now_link",
+      "label": "Shop now button link"
+    },
+    {
+      "type": "header",
+      "content": "Footer strip"
+    },
+    {
+      "type": "text",
+      "id": "footer_tagline",
+      "label": "Footer tagline",
+      "default": "SUSTAINABLE, ETHICALLY MADE CLOTHES IN SIZES XXS TO 6XL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Assessment Banner"
+    }
+  ]
+}
+{% endschema %}

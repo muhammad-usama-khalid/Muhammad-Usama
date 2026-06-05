@@ -1,0 +1,298 @@
+{% comment %}
+  Assessment Grid Section
+  Six product blocks with + hotspots and a shared product popup.
+  Products are selectable from the theme customizer.
+{% endcomment %}
+
+{{ 'section-assessment-grid.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'assessment-page.js' | asset_url }}" defer="defer"></script>
+
+{%- liquid
+  assign soft_jacket = all_products['soft-winter-jacket']
+  assign jacket_variant_id = ''
+  if soft_jacket != blank and soft_jacket.selected_or_first_available_variant
+    assign jacket_variant_id = soft_jacket.selected_or_first_available_variant.id
+  endif
+-%}
+
+<section
+  class="assessment-grid"
+  id="AssessmentGrid-{{ section.id }}"
+  data-section-id="{{ section.id }}"
+  data-soft-jacket-variant-id="{{ jacket_variant_id }}"
+>
+  <div class="assessment-grid__inner">
+    <div class="assessment-grid__items">
+      {%- for i in (1..6) -%}
+        {%- liquid
+          assign product_key = 'product_' | append: i
+          assign product = section.settings[product_key]
+          assign pos_x_key = 'hotspot_x_' | append: i
+          assign pos_y_key = 'hotspot_y_' | append: i
+          assign hotspot_x = section.settings[pos_x_key] | default: 50
+          assign hotspot_y = section.settings[pos_y_key] | default: 50
+        -%}
+
+        {%- if product != blank -%}
+          <button
+            type="button"
+            class="assessment-grid__item"
+            data-assessment-product-trigger
+            data-product-handle="{{ product.handle }}"
+            aria-label="{{ 'products.product.add_to_cart' | t }}: {{ product.title | escape }}"
+          >
+            {%- if product.featured_media -%}
+              {{
+                product.featured_media
+                | image_url: width: 800
+                | image_tag: loading: 'lazy', alt: product.featured_media.alt | default: product.title
+              }}
+            {%- else -%}
+              <div class="assessment-grid__placeholder">{{ product.title | escape }}</div>
+            {%- endif -%}
+            <span
+              class="assessment-grid__hotspot"
+              style="left: {{ hotspot_x }}%; top: {{ hotspot_y }}%;"
+              aria-hidden="true"
+            >+</span>
+          </button>
+
+          <script type="application/json" data-product-json="{{ product.handle }}">
+            {
+              "id": {{ product.id | json }},
+              "title": {{ product.title | json }},
+              "handle": {{ product.handle | json }},
+              "description": {{ product.description | strip_html | truncate: 280 | json }},
+              "price": {{ product.price | json }},
+              "priceFormatted": {{ product.price | money | json }},
+              "featuredImage": {% if product.featured_media %}{{ product.featured_media | image_url: width: 600 | json }}{% else %}null{% endif %},
+              "options": {{ product.options | json }},
+              "variants": [
+                {%- for variant in product.variants -%}
+                  {
+                    "id": {{ variant.id | json }},
+                    "title": {{ variant.title | json }},
+                    "price": {{ variant.price | json }},
+                    "priceFormatted": {{ variant.price | money | json }},
+                    "available": {{ variant.available | json }},
+                    "options": {{ variant.options | json }}
+                  }{%- unless forloop.last -%},{%- endunless -%}
+                {%- endfor -%}
+              ]
+            }
+          </script>
+        {%- else -%}
+          <div class="assessment-grid__item">
+            <div class="assessment-grid__placeholder">
+              Select product {{ i }} in theme settings
+            </div>
+          </div>
+        {%- endif -%}
+      {%- endfor -%}
+    </div>
+  </div>
+
+  {%- comment -%} Shared product popup modal {%- endcomment -%}
+  <div class="assessment-popup" data-assessment-popup hidden>
+    <div class="assessment-popup__backdrop" data-assessment-popup-close></div>
+    <div class="assessment-popup__dialog" role="dialog" aria-modal="true" aria-labelledby="assessment-popup-title">
+      <button type="button" class="assessment-popup__close" data-assessment-popup-close aria-label="Close">&times;</button>
+      <div class="assessment-popup__media">
+        <img src="" alt="" width="600" height="600" data-assessment-popup-image>
+      </div>
+      <div class="assessment-popup__details">
+        <h2 class="assessment-popup__title" id="assessment-popup-title" data-assessment-popup-title></h2>
+        <p class="assessment-popup__price" data-assessment-popup-price></p>
+        <p class="assessment-popup__description" data-assessment-popup-description></p>
+
+        <div data-assessment-popup-color-wrap hidden>
+          <p class="assessment-popup__option-label">Color</p>
+          <div class="assessment-popup__colors" data-assessment-popup-colors></div>
+        </div>
+
+        <div data-assessment-popup-size-wrap hidden>
+          <p class="assessment-popup__option-label">Size</p>
+          <select class="assessment-popup__size-select" data-assessment-popup-size>
+            <option value="">Choose your size</option>
+          </select>
+        </div>
+
+        <p class="assessment-popup__error" data-assessment-popup-error></p>
+
+        <button type="button" class="assessment-btn assessment-btn--black assessment-popup__add-btn" data-assessment-popup-add>
+          ADD TO CART
+          <span class="assessment-btn__arrow" aria-hidden="true">&rarr;</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Assessment Grid",
+  "tag": "section",
+  "class": "section-assessment-grid",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Products (select 6 from your imported catalog)"
+    },
+    {
+      "type": "product",
+      "id": "product_1",
+      "label": "Product 1"
+    },
+    {
+      "type": "range",
+      "id": "hotspot_x_1",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Product 1 hotspot horizontal",
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "hotspot_y_1",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Product 1 hotspot vertical",
+      "default": 30
+    },
+    {
+      "type": "product",
+      "id": "product_2",
+      "label": "Product 2"
+    },
+    {
+      "type": "range",
+      "id": "hotspot_x_2",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Product 2 hotspot horizontal",
+      "default": 25
+    },
+    {
+      "type": "range",
+      "id": "hotspot_y_2",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Product 2 hotspot vertical",
+      "default": 40
+    },
+    {
+      "type": "product",
+      "id": "product_3",
+      "label": "Product 3"
+    },
+    {
+      "type": "range",
+      "id": "hotspot_x_3",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Product 3 hotspot horizontal",
+      "default": 75
+    },
+    {
+      "type": "range",
+      "id": "hotspot_y_3",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Product 3 hotspot vertical",
+      "default": 35
+    },
+    {
+      "type": "product",
+      "id": "product_4",
+      "label": "Product 4"
+    },
+    {
+      "type": "range",
+      "id": "hotspot_x_4",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Product 4 hotspot horizontal",
+      "default": 70
+    },
+    {
+      "type": "range",
+      "id": "hotspot_y_4",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Product 4 hotspot vertical",
+      "default": 25
+    },
+    {
+      "type": "product",
+      "id": "product_5",
+      "label": "Product 5"
+    },
+    {
+      "type": "range",
+      "id": "hotspot_x_5",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Product 5 hotspot horizontal",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "hotspot_y_5",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Product 5 hotspot vertical",
+      "default": 45
+    },
+    {
+      "type": "product",
+      "id": "product_6",
+      "label": "Product 6"
+    },
+    {
+      "type": "range",
+      "id": "hotspot_x_6",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Product 6 hotspot horizontal",
+      "default": 60
+    },
+    {
+      "type": "range",
+      "id": "hotspot_y_6",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "%",
+      "label": "Product 6 hotspot vertical",
+      "default": 30
+    }
+  ],
+  "presets": [
+    {
+      "name": "Assessment Grid"
+    }
+  ]
+}
+{% endschema %}

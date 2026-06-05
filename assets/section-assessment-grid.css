@@ -1,0 +1,253 @@
+/* Assessment Grid + Product Popup — custom section (not Dawn) */
+
+.assessment-grid {
+  --ag-black: #000;
+  --ag-white: #fff;
+  --ag-gray: #f5f5f5;
+  background: var(--ag-white);
+}
+
+.assessment-grid__inner {
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.assessment-grid__items {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+}
+
+.assessment-grid__item {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: none;
+  padding: 0;
+  background: var(--ag-gray);
+  cursor: pointer;
+}
+
+.assessment-grid__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.assessment-grid__item:hover img {
+  transform: scale(1.03);
+}
+
+.assessment-grid__hotspot {
+  position: absolute;
+  width: 3.2rem;
+  height: 3.2rem;
+  border-radius: 50%;
+  border: 2px solid var(--ag-white);
+  background: rgba(255, 255, 255, 0.95);
+  color: var(--ag-black);
+  font-size: 2rem;
+  font-weight: 300;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.assessment-grid__item:hover .assessment-grid__hotspot {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: var(--ag-white);
+}
+
+.assessment-grid__placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e8e8e8;
+  color: #888;
+  font-size: 1.3rem;
+}
+
+/* Popup overlay */
+.assessment-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.6rem;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.assessment-popup.is-open {
+  visibility: visible;
+  opacity: 1;
+}
+
+.assessment-popup__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.assessment-popup__dialog {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  max-width: 72rem;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--ag-white);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.assessment-popup__close {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.2rem;
+  z-index: 2;
+  width: 3.2rem;
+  height: 3.2rem;
+  border: none;
+  background: transparent;
+  font-size: 2.4rem;
+  line-height: 1;
+  cursor: pointer;
+  color: var(--ag-black);
+}
+
+.assessment-popup__media {
+  background: var(--ag-gray);
+  min-height: 28rem;
+}
+
+.assessment-popup__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.assessment-popup__details {
+  padding: 3.2rem 2.4rem 2.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.assessment-popup__title {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  padding-right: 3rem;
+}
+
+.assessment-popup__price {
+  margin: 0;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+.assessment-popup__description {
+  margin: 0;
+  font-size: 1.3rem;
+  line-height: 1.6;
+  color: #444;
+}
+
+.assessment-popup__option-label {
+  margin: 0.8rem 0 0.4rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.assessment-popup__colors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.assessment-popup__color-btn {
+  min-width: 7rem;
+  padding: 0.8rem 1.2rem;
+  border: 1px solid var(--ag-black);
+  background: var(--ag-white);
+  font-size: 1.1rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.assessment-popup__color-btn.is-selected {
+  background: var(--ag-black);
+  color: var(--ag-white);
+}
+
+.assessment-popup__color-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.assessment-popup__size-select {
+  width: 100%;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--ag-black);
+  font-size: 1.2rem;
+  background: var(--ag-white);
+  cursor: pointer;
+}
+
+.assessment-popup__error {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #c00;
+  min-height: 1.6rem;
+}
+
+.assessment-popup__add-btn {
+  margin-top: auto;
+  width: 100%;
+}
+
+.assessment-popup__add-btn.is-loading {
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+/* Mobile grid + popup */
+@media screen and (max-width: 749px) {
+  .assessment-grid__items {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .assessment-popup__dialog {
+    grid-template-columns: 1fr;
+    max-height: 95vh;
+  }
+
+  .assessment-popup__media {
+    min-height: 22rem;
+  }
+
+  .assessment-popup__details {
+    padding: 2rem 1.6rem 1.6rem;
+  }
+
+  .assessment-popup__title {
+    font-size: 1.8rem;
+  }
+}
