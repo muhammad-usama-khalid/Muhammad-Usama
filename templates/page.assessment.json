@@ -1,3 +1,12 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
 {
   "layout": "theme.assessment",
   "sections": {
@@ -7,15 +16,36 @@
         "logo_text": "TISSO VISON",
         "header_tagline": "Find the ideal gift for your loved ones.",
         "choose_gift_label": "CHOOSE GIFT",
+        "choose_gift_link": "",
         "heading": "The Gift Guide",
         "description": "Discover Joy: Your Ultimate Holiday Gift Destination. Explore our curated selection and find the perfect gifts to delight your loved ones this holiday season.",
         "shop_now_label": "SHOP NOW",
+        "shop_now_link": "",
         "footer_tagline": "SUSTAINABLE, ETHICALLY MADE CLOTHES IN SIZES XXS TO 6XL"
       }
     },
     "assessment_grid": {
       "type": "assessment-grid",
-      "settings": {}
+      "settings": {
+        "product_1": "black-leather-bag",
+        "hotspot_x_1": 70,
+        "hotspot_y_1": 30,
+        "product_2": "blue-silk-tuxedo",
+        "hotspot_x_2": 25,
+        "hotspot_y_2": 40,
+        "product_3": "classic-varsity-top",
+        "hotspot_x_3": 75,
+        "hotspot_y_3": 35,
+        "product_4": "classic-leather-jacket",
+        "hotspot_x_4": 70,
+        "hotspot_y_4": 25,
+        "product_5": "led-high-tops",
+        "hotspot_x_5": 50,
+        "hotspot_y_5": 45,
+        "product_6": "ocean-blue-shirt",
+        "hotspot_x_6": 60,
+        "hotspot_y_6": 30
+      }
     }
   },
   "order": [
