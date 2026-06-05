@@ -252,7 +252,9 @@
 
     /** Test requirement: Black + Medium triggers Soft Winter Jacket */
     shouldAddSoftWinterJacket() {
-      return normalize(this.selectedColor) === 'black' && normalize(this.selectedSize) === 'medium';
+      const size = normalize(this.selectedSize);
+      const isMedium = size === 'medium' || size === 'm';
+      return normalize(this.selectedColor) === 'black' && isMedium;
     }
 
     postCartAdd(variantId) {

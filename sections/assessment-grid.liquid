@@ -8,7 +8,7 @@
 <script src="{{ 'assessment-page.js' | asset_url }}" defer="defer"></script>
 
 {%- liquid
-  assign soft_jacket = all_products['soft-winter-jacket']
+  assign soft_jacket = all_products['dark-winter-jacket']
   assign jacket_variant_id = ''
   if soft_jacket != blank and soft_jacket.selected_or_first_available_variant
     assign jacket_variant_id = soft_jacket.selected_or_first_available_variant.id
